@@ -5,7 +5,7 @@ description: "Livrez un hotfix Salesforce de preprod vers la production quand la
 level: 3
 lab: 7
 lang: fr
-source_rev: "674f78389540fddc7a243f43c0ff08da45138ebb"
+source_rev: "6ba6848c90538684346b67fb1037976585cea7af"
 screenshots:
   - annotated/salesforce/validation-rule
   - annotated/vscode/welcome-custom-menu-3
@@ -31,7 +31,7 @@ depends_on:
 
 **Niveau** : 3 Release Manager
 
-**Durée** : ~35 min<!-- observed --> (observé : médiane 35 min, 15 participants, le plus rapide 16 min)<!-- /observed -->
+**Durée** : ~30 min<!-- observed --> (observé : médiane 31 min, 19 participants, le plus rapide 13 min)<!-- /observed -->
 
 **Vous allez** : mener une formule cassée de la production jusqu'à un correctif en ligne, puis
 ramener ce correctif dans la pipeline pour que rien ne le défasse.
@@ -270,17 +270,18 @@ l'incident reviendra un jour où personne ne l'attend.
 
    ![Les cartes de contribution du panneau DevOps Pipeline](../../_assets/annotated/vscode/pipeline-cards--new-user-story.png)
 
-2. Répondez aux questions avec le tableau ci-dessous. À **Type of branch**, prenez le troisième,
-   **Retrofit: merge production back down into the pipeline after a hotfix (release manager)** **(1)**
+2. Répondez aux questions avec le tableau ci-dessous. À **What type of User Story do
+   you want to create?**, prenez le troisième, **Retrofit: merge production back down into the
+   pipeline after a hotfix (release manager)** **(1)**
 
    ![La question du type de branche, avec Retrofit](../../_assets/annotated/vscode/work-new-story-type--retrofit.png)
 
-| Question        | Votre réponse                                                              |
-|-----------------|----------------------------------------------------------------------------|
-| Branche cible   | `integration`, la branche dans laquelle le retrofit revient                |
-| Type de branche | **Retrofit**                                                               |
-| Nom             | `US-045-retrofit`, la story dont vous ramenez le hotfix                    |
-| Org de travail  | `helios-dev` : rien n'est construit ici, l'org n'a donc guère d'importance |
+| Question           | Votre réponse                                                              |
+|--------------------|----------------------------------------------------------------------------|
+| Branche cible      | `integration`, la branche dans laquelle le retrofit revient                |
+| Type de User Story | **Retrofit**                                                               |
+| Nom                | `US-045-retrofit`, la story dont vous ramenez le hotfix                    |
+| Org de travail     | `helios-dev` : rien n'est construit ici, l'org n'a donc guère d'importance |
 
 Pour l'org, prenez **Scratch org**, puis **Reuse scratch org helios-dev**, comme au
 [Lab 1.3](../level-1-contributor-basics/1-3-start-a-user-story-on-a-git-branch.md). Pas **Current org** : depuis le
