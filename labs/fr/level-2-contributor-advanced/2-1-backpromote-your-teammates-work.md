@@ -5,7 +5,7 @@ description: "Votre org de développement est en retard sur integration. Faites-
 level: 2
 lab: 1
 lang: fr
-source_rev: "11eb695ce04a73987c4b8a06a5bbb4b62b3ae182"
+source_rev: "c892fa97690d0ff97ad7c8a1d2656e81fff4210d"
 screenshots:
   - annotated/vscode/sidebar-commands-custom-menu-2--training-menu
   - annotated/web/github-pr-files
@@ -27,7 +27,7 @@ depends_on:
 
 **Niveau** : 2 Contributeur avancé
 
-**Durée** : ~45 min<!-- observed --> (observé : médiane 47 min, 20 participants, le plus rapide 12 min)<!-- /observed -->
+**Durée** : ~50 min<!-- observed --> (observé : médiane 51 min, 26 participants, le plus rapide 16 min)<!-- /observed -->
 
 **Vous allez** : rapatrier dans votre propre org de dev la story mergée par un collègue, décider
 quoi garder quand l'outil vous le demande, et apprendre ce qu'un backpromote ne fera jamais pour
@@ -202,7 +202,7 @@ Objectif : le panneau Backpromote ouvert sur `helios-dev`, en train de calculer 
 #### À faire
 
 1. Dans le panneau **DevOps Pipeline**, sous **Project Contribution Workflow**, cliquez sur la carte
-   **Backpromote (Beta)** **(1)**
+   **Backpromote** **(1)**
 
    ![La carte Backpromote du panneau DevOps Pipeline](../../_assets/annotated/vscode/pipeline-cards--backpromote.png)
 
@@ -250,7 +250,9 @@ d'absence, il mérite d'être lu avant toute chose.
 
 #### Vous devriez voir
 
-- Pour la seule story de Romain, **WHERE** qui indique **1 Pull Request in the window**
+- **WHERE** qui indique **0 Pull Requests in the window** : cette première fois, rien n'est encore
+  choisi. Il passe à **1 Pull Request in the window** quand vous choisissez la story de Romain à
+  l'étape 4
 
 ### 4. Choisir ce qu'on rapatrie
 
