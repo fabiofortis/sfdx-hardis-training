@@ -1,14 +1,15 @@
 ---
 id: lab-3-10
-title: "Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches (Beta)"
+title: "Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches"
 description: "Transportez trois User Stories approuvées sur cinq de uat vers preprod avec une promotion branch sfdx-hardis, résolvez le conflit de cherry-pick qu'elle soulève, et mesurez ce que ce raccourci coûte."
 level: 3
 lab: 10
 lang: fr
-source_rev: "f9ce82fb6a3a8af664d5a799112dc89f73783716"
+source_rev: "e209ff0b7c5fb8ba4e5df96b924a978e88da2541"
 screenshots:
   - annotated/vscode/welcome-custom-menu-3
   - annotated/vscode/pipeline-config-danger--promotion-branches
+  - annotated/vscode/pipeline-config-danger-2--promotion-steps
   - annotated/vscode/pipeline-branch-modal-promotion--pick-what-goes
   - annotated/vscode/promotion-create-select--confirm
   - annotated/vscode/promotion-create-conflict--recommended
@@ -25,11 +26,11 @@ depends_on:
   docs: [salesforce-devops-promotion-branches, salesforce-devops-retrofit, hardis/project/promotion/create]
 ---
 
-# Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches (Beta)
+# Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches
 
 **Niveau** : 3 Release Manager
 
-**Durée** : ~1 h 35<!-- observed --> (observé : médiane 1 h 37, 15 participants, le plus rapide 39 min)<!-- /observed -->
+**Durée** : ~1 h 30<!-- observed --> (observé : médiane 1 h 34, 19 participants, le plus rapide 33 min)<!-- /observed -->
 
 **Vous allez** : livrer en preprod trois User Stories approuvées pendant que deux autres restent en
 UAT, résoudre le conflit que l'une d'elles traîne avec elle, et remettre la pipeline d'aplomb
@@ -93,14 +94,18 @@ chaque promotion depuis.
 1. Ouvrez le panneau **DevOps Pipeline**, le menu engrenage, puis **Configure Pipeline Settings**
 2. Choisissez la portée **Global Settings**, et ouvrez l'onglet **Danger Zone**
 
-   ![La Danger Zone des Global Pipeline Settings, avec les deux réglages des promotion branches](../../_assets/annotated/vscode/pipeline-config-danger--promotion-branches.png)
+   ![La Danger Zone des Global Pipeline Settings, avec Enable promotion branches](../../_assets/annotated/vscode/pipeline-config-danger--promotion-branches.png)
 
-3. Lisez la ligne en haut de cet onglet avant tout le reste : *Use these settings with caution, be
-   sure to understand their impact as they drift from DevOps best practices.*
-4. Vérifiez que **Enable promotion branches (Beta)** **(1)** affiche **Enabled** : la fonctionnalité
+3. Lisez la ligne en haut de cet onglet avant tout le reste : *Use these settings with caution:
+   they move away from DevOps best practices.* Son lien **Why and when to use them** ouvre la page
+   qui explique chacun d'eux
+4. Vérifiez que **Enable promotion branches** **(1)** affiche **Enabled** : la fonctionnalité
    est active pour tout le projet
-5. Vérifiez que **Allowed promotion steps (Beta)** **(2)** contient une ligne, source `uat` et cible
-   `preprod` : la seule étape sur laquelle un release manager peut ici assembler une promotion
+5. Faites défiler au-delà de **Detect manual cherry-picks**, et vérifiez que **Allowed promotion
+   steps** **(2)** contient une ligne, source `uat` et cible `preprod` : la seule étape sur
+   laquelle un release manager peut ici assembler une promotion
+
+   ![La Danger Zone des Global Pipeline Settings, défilée jusqu'à Allowed promotion steps](../../_assets/annotated/vscode/pipeline-config-danger-2--promotion-steps.png)
 
 #### Pourquoi
 
@@ -239,7 +244,7 @@ Rappel : [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
 1. Ouvrez le panneau **DevOps Pipeline** et cliquez sur le nœud `uat`. La fenêtre qui s'ouvre est
    celle que le [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md) utilisait pour lire une fenêtre de promotion, avec deux choses dessus qui ne
    servaient à rien jusqu'ici : une case à cocher sur chaque ligne de User Story **(1)**, et
-   **Create promotion from uat (Beta)** dans le pied de la fenêtre **(2)**
+   **Create promotion from uat** dans le pied de la fenêtre **(2)**
 
    ![La fenêtre de branche d'uat, avec les cases à cocher et le bouton Create promotion](../../_assets/annotated/vscode/pipeline-branch-modal-promotion--pick-what-goes.png)
 
@@ -248,8 +253,7 @@ Rappel : [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
    laissez US-060 et US-058 tranquilles
 3. Laissez aussi décochées les Pull Requests plus anciennes en dessous : le retrofit du [Lab 3.7](3-7-hotfix-and-retrofit.md) et
    la configuration du [Lab 3.8](3-8-monitor-your-production-org.md)
-4. Le libellé du bouton compte ce que vous avez coché : **Create promotion from uat (3 selected)
-   (Beta)**. Cliquez dessus
+4. Le libellé du bouton compte ce que vous avez coché : **Create promotion from uat (3 selected)**. Cliquez dessus
 5. Un onglet d'exécution de commande s'ouvre. Il liste ce qui attend dans `uat`, puis pose une seule
    question, **Select the Pull Requests to carry in the promotion branch**, avec vos trois stories
    déjà cochées **(1)**. Relisez la liste une fois et confirmez **(2)**
@@ -922,7 +926,7 @@ un agent, ou dans un autre éditeur, ça passe.
 
 ## Pour aller plus loin
 
-- [Promotion branches (Beta)](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
+- [Promotion branches](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
 - [hardis:project:promotion:create](https://sfdx-hardis.cloudity.com/hardis/project/promotion/create/)
 - [Retrofit](https://sfdx-hardis.cloudity.com/salesforce-devops-retrofit/), l'étape qui suit chaque
   promotion branch

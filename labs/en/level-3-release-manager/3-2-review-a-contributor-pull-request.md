@@ -23,7 +23,7 @@ depends_on:
 
 **Level**: 3 Release Manager
 
-**Time**: ~25 min<!-- observed --> (observed: median 26 min, 15 learners, fastest 12 min)<!-- /observed -->
+**Time**: ~20 min<!-- observed --> (observed: median 23 min, 19 learners, fastest 10 min)<!-- /observed -->
 
 **You will**: review somebody else's work, find the thing the robot did not, ask for a change, and
 merge.
